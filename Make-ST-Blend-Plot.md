@@ -1,4 +1,4 @@
-## Use STBlendPlot to make feature expression blend plots of Spatial Transcriptomics Seurat object
+## Use STBlendPlot to make blending of 2 features expression plots from Spatial Transcriptomics Seurat object
 
 ### Parameters
 
