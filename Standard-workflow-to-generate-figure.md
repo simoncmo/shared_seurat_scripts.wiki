@@ -14,6 +14,8 @@ function STBlendPlot
 -- e.g. flip_x_images = c('Slice1', 'Slice2')
 - feature_colors =c("#ff0000", "#00ff00"): colors of 2 genes (try feature_colors =c("blue", "yellow") )
 - negative_color = 'gray10': color of background (try negative_color = 'gray80')
+- show_blend_legend =T : whether show the color legend for the blending 
+- scale_x = 1, scale_y = 1: when the ggplot output not matching histology, try modify these 2 numbers to rescale the plot
 ```
 
 ### Demo workflow
@@ -42,3 +44,15 @@ STBlendPlot(st_seurat, feature_pairs = list(c('EPCAM','KRTCAP2')), assay = 'Spat
 STBlendPlot(st_seurat, feature_pairs = list(c('EPCAM','KRTCAP2')), assay = 'SCT',pt.size.factor = 1.4, show_blend_only = T, show_histology=T)
 ```
 ![image](https://user-images.githubusercontent.com/54045654/187556508-a98bdb9c-bdb3-4d33-a5a9-6ec606ece121.png)
+
+## Rescale
+```R
+# Left original, Right rescaled on y
+
+STBlendPlot(st_seurat, feature_pairs = list(c('EPCAM','KRTCAP2')), assay = 'Spatial', pt.size.factor = 2.8, show_blend_only = T, show_histology=T, show_blend_legend = F,
+               flip_y_images = 'slice1', scale_y = 1, feature_colors =c("blue", "yellow"), negative_color = 'gray80') |
+STBlendPlot(st_seurat, feature_pairs = list(c('EPCAM','KRTCAP2')), assay = 'Spatial', pt.size.factor = 2.8, show_blend_only = T, show_histology=T, show_blend_legend = F,
+               flip_y_images = 'slice1', scale_y = 0.85, feature_colors =c("blue", "yellow"), negative_color = 'gray80')
+```
+![image](https://user-images.githubusercontent.com/54045654/187828995-12c4501e-b002-491e-a0be-24624377804f.png)
+
