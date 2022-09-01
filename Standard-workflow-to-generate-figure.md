@@ -1,4 +1,22 @@
 ## Use STBlendPlot to make feature expression blend plots of Spatial Transcriptomics Seurat object
+
+### Parameters
+
+```R
+function STBlendPlot
+- st = Spatial Transcriptomics Seurat Object
+- feature_pairs = list of *pairs of features* to plot e.g. list(c('EGFR','EPCAM'), c('CD8A','CD4'))
+- images=1: index or image name name to plot (Use 'Images(obj)' to check image names)
+- show_histology=F : Show histology image
+- show_blend_only = F : Show individual genes or just blended image
+- wrap_slices = T : Output as a single patchwork plot or individual images
+- flip_x_images, flip_y_images, # Name of the slice to flip image (Use 'Images(obj)' to check image names. 
+-- e.g. flip_x_images = c('Slice1', 'Slice2')
+- feature_colors =c("#ff0000", "#00ff00"): colors of 2 genes (try feature_colors =c("blue", "yellow") )
+- negative_color = 'gray10': color of background (try negative_color = 'gray80')
+```
+
+### Demo workflow
 - First load function in the folder
 ``` R
 library(tidyverse)
